@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Task List</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h2>WELCOME BRO>>  </h2>
+
+    <div class="container">
+        <h1>Task List</h1>
+        <input  class="input" type="text" id="taskIp"  placeholder="Enter your task...">
+        <button id="bu">(+)Add Task</button>
+
+        <ul id="taskList"></ul>
+    </div>
+
+    <script>
+        const button = document.getElementById("bu");
+        button.addEventListener("click",addTask);
+        function addTask() {
+            const tip = document.getElementById("taskIp");
+            const taskText = tip.value.trim();
+
+            if (taskText !== "") {
+                const taskList = document.getElementById("taskList");
+
+                // Create list item
+                const li = document.createElement("li");
+
+                // Create text node for the task
+                const textNode = document.createTextNode(taskText);
+
+                // Create completed task toggle
+                li.appendChild(textNode);
+                li.onclick = function() {
+                    li.classList.toggle("finished");
+                };
+
+                // Create delete button
+                const deleteButton = document.createElement("button");
+                deleteButton.textContent = "Delete";
+                deleteButton.classList.add("delete");
+                deleteButton.onclick = function() {
+                    taskList.removeChild(li);
+                };
+
+                li.appendChild(deleteButton);
+                taskList.appendChild(li);
+
+                // Clear the input field
+                tip.value = "";
+            }
+        }
+    </script>
+
+</body>
+</html>
