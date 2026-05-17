@@ -1,8 +1,7 @@
 from fastapi import FastAPI
 app=FastAPI()
 students=[
-    {"id":1,"name":"mounika","marks":80},
-    {"id":2,"name":"orange","marks":95}
+    
 ]
 @app.get("/")
 def home():
